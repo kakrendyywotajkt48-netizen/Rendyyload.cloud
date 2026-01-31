@@ -1,0 +1,127 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rendyyload.cloud - TikTok Downloader</title>
+  <meta name="description" content="Rendyyload.cloud adalah website downloader TikTok tanpa watermark, gratis, cepat, dan mudah digunakan." />
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .container {
+      background: rgba(0,0,0,0.4);
+      padding: 30px;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    p {
+      text-align: center;
+      opacity: 0.9;
+      margin-bottom: 20px;
+    }
+    input {
+      width: 100%;
+      padding: 14px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      font-size: 15px;
+      margin-bottom: 12px;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      border-radius: 10px;
+      border: none;
+      background: #00f2ea;
+      color: #000;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #00cfc7;
+    }
+    .result {
+      margin-top: 20px;
+      display: none;
+      text-align: center;
+    }
+    .result a {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 12px 18px;
+      background: #ff0050;
+      color: #fff;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    footer {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 13px;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Rendyyload.cloud</h1>
+    <p>Downloader TikTok tanpa watermark</p><input type="text" id="url" placeholder="Tempel link video TikTok..." />
+<button onclick="download()">Download</button>
+
+<div class="result" id="result">
+  <p>Link siap diunduh:</p>
+  <a id="downloadLink" href="#" target="_blank">Download Video</a>
+</div>
+
+<footer>
+  © 2026 Rendyyload.cloud<br />
+  Dibuat oleh Rendy
+</footer>
+
+  </div>  <script>
+    async function download() {
+      const url = document.getElementById('url').value.trim();
+      if (!url) {
+        alert('Masukkan link TikTok dulu');
+        return;
+      }
+
+      // Contoh API publik (bisa diganti dengan API sendiri)
+      // NOTE: Ini hanya contoh integrasi
+      const api = `https://tikwm.com/api/?url=${encodeURIComponent(url)}`;
+
+      try {
+        const res = await fetch(api);
+        const data = await res.json();
+
+        if (!data || !data.data || !data.data.play) {
+          alert('Gagal mengambil video');
+          return;
+        }
+
+        const result = document.getElementById('result');
+        const link = document.getElementById('downloadLink');
+        link.href = data.data.play;
+        result.style.display = 'block';
+      } catch (e) {
+        alert('Terjadi kesalahan');
+      }
+    }
+  </script></body>
+</html>
